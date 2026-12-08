@@ -11,6 +11,7 @@ import org.joml.Quaternionf;
 import java.util.function.Consumer;
 
 public final class WorldRenderBridge {
+    private static final long T0 = System.nanoTime();
     private static final FrameInput IN = new FrameInput();
     private static final Quaternionf Q = new Quaternionf();
 
@@ -48,7 +49,7 @@ public final class WorldRenderBridge {
             RenderTickCounter rtc = mc.getRenderTickCounter();
             in.tickProgress = rtc.getTickProgress(false);
             in.dt = rtc.getDynamicDeltaTicks() / 20f;
-            in.time = (mc.world.getTime() + in.tickProgress) / 20f;
+            in.time = (System.nanoTime() - T0) * 1.0e-9f;
             sink.accept(in);
         });
     }
