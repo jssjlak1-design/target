@@ -41,7 +41,8 @@ public final class WorldRenderBridge {
                     mc.gameRenderer.getFarPlaneDistance()
             );
 
-            in.view.rotation(cam.getRotation().conjugate(Q));
+            Q.set(cam.getRotation());
+            in.view.rotation(Q);
             in.right.set(in.view.m00(), in.view.m10(), in.view.m20());
             in.up.set(in.view.m01(), in.view.m11(), in.view.m21());
             in.forward.set(-in.view.m02(), -in.view.m12(), -in.view.m22());
