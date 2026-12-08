@@ -10,7 +10,6 @@ import org.joml.Quaternionf;
 
 import java.util.function.Consumer;
 
-/** Единственное место, зависящее от того, КУДА в кадре мира мы встраиваемся. */
 public final class WorldRenderBridge {
     private static final FrameInput IN = new FrameInput();
     private static final Quaternionf Q = new Quaternionf();
@@ -34,8 +33,12 @@ public final class WorldRenderBridge {
             float aspect = (float) mc.getWindow().getFramebufferWidth()
                     / Math.max(1, mc.getWindow().getFramebufferHeight());
             float fovDeg = mc.options.getFov().getValue();
-            in.proj.identity().perspective(fovDeg * MathHelper.RADIANS_PER_DEGREE, aspect, 0.05f,
-                    mc.gameRenderer.getFarPlaneDistance());
+            in.proj.identity().perspective(
+                    fovDeg * MathHelper.RADIANS_PER_DEGREE,
+                    aspect,
+                    0.05f,
+                    mc.gameRenderer.getFarPlaneDistance()
+            );
 
             in.view.rotation(cam.getRotation().conjugate(Q));
             in.right.set(in.view.m00(), in.view.m10(), in.view.m20());
