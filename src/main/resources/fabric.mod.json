@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "targetesp",
+  "version": "${version}",
+  "name": "Target ESP",
+  "description": "Client-side target effects drawn with custom GLSL shaders through Blaze3D RenderPipeline.",
+  "authors": ["Target ESP"],
+  "license": "CC0-1.0",
+  "icon": "assets/targetesp/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.example.targetesp.TargetEspClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
